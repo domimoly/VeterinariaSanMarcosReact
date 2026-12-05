@@ -83,6 +83,7 @@ function PasoTutor({ usuario, cita, onContinuar, onAtras }) {
             <Form.Control
               name="telefono"
               type="tel"
+              autoComplete="tel"
               placeholder="+56912345678"
               value={datos.telefono}
               onChange={cambiar}
@@ -98,6 +99,7 @@ function PasoTutor({ usuario, cita, onContinuar, onAtras }) {
             <Form.Control
               name="correo"
               type="email"
+              autoComplete="email"
               maxLength={100}
               value={datos.correo}
               onChange={cambiar}
