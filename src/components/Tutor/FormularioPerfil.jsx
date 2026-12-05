@@ -93,6 +93,7 @@ function FormularioPerfil({ usuario, onGuardar }) {
             <Form.Control
               name="fechaNacimiento"
               type="date"
+              autoComplete="bday"
               max={hoy}
               value={datos.fechaNacimiento}
               onChange={cambiar}
@@ -108,6 +109,7 @@ function FormularioPerfil({ usuario, onGuardar }) {
             <Form.Control
               name="nombre"
               type="text"
+              autoComplete="given-name"
               maxLength={50}
               value={datos.nombre}
               onChange={cambiar}
@@ -123,6 +125,7 @@ function FormularioPerfil({ usuario, onGuardar }) {
             <Form.Control
               name="apellidos"
               type="text"
+              autoComplete="family-name"
               maxLength={100}
               value={datos.apellidos}
               onChange={cambiar}
@@ -146,6 +149,7 @@ function FormularioPerfil({ usuario, onGuardar }) {
             <Form.Control
               name="telefono"
               type="tel"
+              autoComplete="tel"
               placeholder="+56912345678"
               value={datos.telefono}
               onChange={cambiar}
@@ -202,6 +206,7 @@ function FormularioPerfil({ usuario, onGuardar }) {
             <Form.Control
               name="direccion"
               type="text"
+              autoComplete="street-address"
               maxLength={300}
               value={datos.direccion}
               onChange={cambiar}
