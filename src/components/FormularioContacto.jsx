@@ -64,6 +64,7 @@ function FormularioContacto({ onEnviar }) {
         <Form.Control
           name="nombre"
           type="text"
+          autoComplete="given-name"
           maxLength={50}
           placeholder="Ej: Juan"
           value={datos.nombre}
@@ -78,6 +79,7 @@ function FormularioContacto({ onEnviar }) {
         <Form.Control
           name="apellido"
           type="text"
+          autoComplete="family-name"
           maxLength={100}
           placeholder="Ej: Pérez"
           value={datos.apellido}
@@ -92,6 +94,7 @@ function FormularioContacto({ onEnviar }) {
         <Form.Control
           name="correo"
           type="email"
+          autoComplete="email"
           placeholder="ejemplo@correo.cl"
           value={datos.correo}
           onChange={cambiar}
