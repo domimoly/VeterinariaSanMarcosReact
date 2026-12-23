@@ -8,7 +8,7 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
-![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge)
+![Estado](https://img.shields.io/badge/Estado-Finalizado-2ea44f?style=for-the-badge)
 
 </div>
 
@@ -20,20 +20,22 @@
 
 Este repositorio es la **migración a React** del sitio estático original (HTML, CSS y JavaScript). El sitio se reorganizó en componentes reutilizables, y el diseño responsivo pasó a apoyarse en Bootstrap, conservando la paleta de colores original.
 
-> 🎓 Este repositorio corresponde al frontend. El backend (microservicios Spring Boot y base de datos) se integrará más adelante.
+> 🎓 Este repositorio corresponde al frontend. Se conecta con 7 microservicios Spring Boot que están en [VeterinariaSanMarcosBackend](https://github.com/domimoly/VeterinariaSanMarcosBackend). La primera versión del sitio está en [VeterinariaSanMarcos](https://github.com/domimoly/VeterinariaSanMarcos).
 
 ---
 
 ## 📑 Tabla de contenidos
 
 - [Funcionalidades](#-funcionalidades)
+- [Administración](#️-administración)
 - [Agendamiento de citas](#-agendamiento-de-citas)
 - [Rutas](#️-rutas)
 - [Tecnologías](#️-tecnologías)
 - [Estructura del proyecto](#-estructura-del-proyecto)
 - [Instalación y uso](#-instalación-y-uso)
 - [Datos y persistencia](#-datos-y-persistencia)
-- [Próximos pasos](#-próximos-pasos)
+- [Pruebas](#-pruebas)
+- [Producción con Docker](#-producción-con-docker)
 - [Autoría](#-autoría)
 
 ---
@@ -56,7 +58,7 @@ Este repositorio es la **migración a React** del sitio estático original (HTML
 
 ## 🛡️ Administración
 
-El rol **Administrador** tiene acceso total (caso, sección 0.2): gestiona las cuentas, ve los reportes del sistema y también entra a la agenda y a las fichas de recepción.
+El rol **Administrador** tiene acceso total: gestiona las cuentas, ve los reportes del sistema y también entra a la agenda y a las fichas de recepción.
 
 - **Usuarios** (`/admin/usuarios`): consume `ms-auth` (`/api/usuarios`). Crea cuentas con el rol elegido, edita nombre y rol, cambia la contraseña y **desactiva o reactiva** cuentas (una cuenta desactivada no puede iniciar sesión, pero conserva sus datos). El correo no se edita porque identifica a la persona en los demás servicios. El administrador no puede desactivarse ni cambiarse el rol a sí mismo.
 - **Productos** (`/admin/productos`): consume `ms-productos` (`/api/productos`). Crea productos, edita precio, stock y descripción, **oculta o muestra** un producto en la tienda y lo elimina (los pedidos anteriores conservan su registro). El código no se puede cambiar.
@@ -139,6 +141,8 @@ Las citas viven en la base de datos de **`ms-citas`** (puerto 8085, `veterinaria
 | `/contacto` | Formulario de contacto y mapa |
 | `/blog` | Listado de artículos |
 | `/blog/:slug` | Detalle de un artículo (ej. `/blog/01`) |
+| `/nosotros` | Quiénes somos, reseñas y datos de la clínica |
+| `/login` | Iniciar sesión |
 | `/registro` | Crear cuenta de tutor (también desde *Registrarse* en el menú) |
 | `/mi-perfil` | Perfil, mascotas, citas y ficha clínica |
 | `/mi-perfil#mis-citas` | Perfil, directo a la sección de citas |
@@ -178,13 +182,20 @@ VeterinariaSanMarcosReact/
 │
 ├── src/
 │   ├── components/           → Piezas compartidas (Navegacion, TarjetaServicio, FormularioContacto...)
-│   │   ├── Tutor/            → Piezas de las vistas del tutor (PasoMascota, TarjetaCita, HistorialMascota...)
-│   │   └── Recepcionista/    → Piezas de la vista de recepción (TablaCitas, ReagendarCita, FormularioRegistroClinico...)
+│   │   ├── Admin/            → Piezas de administración (MenuAdmin, FormularioUsuario, FormularioProducto)
+│   │   ├── Errores/          → Páginas y límites de error
+│   │   ├── Recepcionista/    → Piezas de la vista de recepción (TablaCitas, ReagendarCita, FormularioRegistroClinico...)
+│   │   ├── Tienda/           → Piezas de los pedidos (EstadoPedido, LineasPedido)
+│   │   └── Tutor/            → Piezas de las vistas del tutor (PasoMascota, TarjetaCita, HistorialMascota...)
 │   ├── pages/                → Vistas públicas (Inicio, Servicios, Contacto, Blog...)
-│   │   ├── Tutor/            → Vistas del tutor (MiPerfil, AgendarCita) y su hoja de estilos Tutor.css
-│   │   └── Recepcionista/    → Vistas de recepción (AgendaCitas, FichasPacientes) y su hoja Recepcionista.css
+│   │   ├── Admin/            → Vistas de administración (Usuarios, Productos, Reportes)
+│   │   ├── Errores/          → Sin sesión, sin permiso y error del servidor
+│   │   ├── Recepcionista/    → Vistas de recepción (AgendaCitas, FichasPacientes) y su hoja Recepcionista.css
+│   │   └── Tutor/            → Vistas del tutor (MiPerfil, AgendarCita) y su hoja de estilos Tutor.css
 │   ├── data/                 → Datos y configuración compartidos (servicios, blog, citas, clinica...)
 │   │   └── Tutor/            → Datos propios del tutor (usuario, mascotas, regiones)
+│   ├── hooks/                → Hooks propios (renovación de sesión, contador del carrito)
+│   ├── services/             → Llamadas a los microservicios
 │   ├── utils/                → Lógica auxiliar (fechas, horarios y reglas de citas)
 │   ├── test/                 → Configuración de las pruebas
 │   ├── App.jsx               → Rutas de la aplicación
@@ -196,7 +207,7 @@ VeterinariaSanMarcosReact/
 └── package.json
 ```
 
-**Organización por roles:** lo que ven todos los usuarios o usan varios roles va en la raíz de cada carpeta; lo exclusivo de un rol va dentro de la carpeta de ese rol (`Tutor` y `Recepcionista`). Por ejemplo, `PasoFecha` y las insignias de estado las usan ambos roles, así que viven en la raíz y en `App.css`. Las pruebas viven junto al archivo que prueban (`*.spec.jsx`).
+**Organización por roles:** lo que ven todos los usuarios o usan varios roles va en la raíz de cada carpeta; lo exclusivo de un rol va dentro de la carpeta de ese rol (`Tutor`, `Recepcionista` y `Admin`). Por ejemplo, `PasoFecha` y las insignias de estado las usan ambos roles, así que viven en la raíz y en `App.css`. Las pruebas viven junto al archivo que prueban (`*.spec.jsx`).
 
 **Criterio de organización:** una *página* decide qué mostrar y de dónde saca los datos; un *componente* es una pieza visual que recibe esos datos por props. Los estilos viven en las hojas CSS y los componentes solo usan `className`. La lógica de negocio (disponibilidad de horas, qué servicio corresponde a qué mascota) está en `utils/`, separada de las pantallas.
 
@@ -251,48 +262,48 @@ Las fechas de la ficha clínica de demostración se calculan **relativas a la fe
 
 ---
 
-## 🔮 Próximos pasos
+## 📍 Mapa de la clínica
 
-- [x] Botón "Cómo llegar" en el mapa de contacto
-- [x] Solicitud y seguimiento de citas desde el lado del dueño
-- [x] Reemplazar los marcadores de imagen por las fotografías definitivas
-- [ ] Autenticación real y rutas protegidas por rol
-- [x] Módulo de recepción para confirmar o reagendar citas y registrar fichas clínicas
-- [x] Conexión con el backend de microservicios (Spring Boot + API REST), disponibilidad real de horas y tienda con pedidos
+`components/MapaClinica.jsx` muestra un mapa interactivo (Leaflet + OpenStreetMap) en Contacto, con la dirección, el botón **Usar mi ubicación** (geolocalización del navegador) y **Cómo llegar** (indicaciones desde la ubicación del usuario). La dirección y las coordenadas se editan en `utils/clinica.js`.
+
+## 🔑 Renovación de sesión
+
+`hooks/useRenovacionSesion.js` renueva el token con `POST /api/auth/renovar` cuando faltan menos de 5 minutos para que venza; si la renovación falla o el token ya venció, cierra la sesión.
+
+## 🛒 Tienda y carrito
+
+- El **catálogo** (`/tienda` y `GET /api/productos`) es público, como en toda tienda online; es la única lectura de la API que se puede hacer sin token. **Ver el carrito y pagar** exige sesión (cualquier rol): sin ella `RutaProtegida` lleva al login y, al ingresar, vuelve al carrito. El carrito vive en el navegador y se ajusta solo al catálogo: si un producto se retira o queda con menos stock, se quita o se baja la cantidad.
+- El formulario de pago parte con los datos del perfil (nombre, apellidos, correo y dirección).
+- El pago es una **simulación** en el frontend (`pagoAprobado`, se aprueba el 70 %): un pago rechazado no crea pedido; uno aprobado hace `POST /api/pedidos` con los datos de entrega y solo `código + cantidad` de cada producto. El precio lo pone el servidor y el stock se descuenta en la misma operación; si otro cliente se llevó el último, se muestra el motivo y se actualiza el stock.
+- Variables: `VITE_PRODUCTOS_API_URL` y `VITE_PEDIDOS_API_URL` (en producción, `/api/productos-service` y `/api/pedidos-service`).
+
+---
+
+## 🧪 Pruebas
+
+El proyecto tiene 467 pruebas en 82 archivos, hechas con Vitest y Testing Library. Cada una vive junto al archivo que prueba.
+
+```bash
+npm run test:run
+```
+
+---
+
+## 🐳 Producción con Docker
+
+- `.env.production` apunta a rutas relativas (`/api/auth-service`, `/api/servicios-service`, `/api/mascotas-service`, `/api/citas-service`, `/api/fichas-service`, `/api/productos-service`, `/api/pedidos-service`).
+- `Dockerfile`: compila con Vite y sirve con Nginx; `nginx/default.conf` reenvía cada ruta `/api/<servicio>-service/` al microservicio y devuelve `index.html` para las rutas de React Router.
+- Se levanta junto al backend con el `docker-compose.yml` del repositorio backend (ver [Despliegue en AWS](https://github.com/domimoly/VeterinariaSanMarcosBackend#despliegue-en-aws)).
 
 ---
 
 ## 👩‍💻 Autoría
 
-- **Desarrollo:** [Tu Nombre / domimoly](https://github.com/domimoly)
-- **Asignatura:** Desarrollo FullStack II — DSY1104 (2026)
+| Integrante | Aporte en este repositorio |
+|---|---|
+| **Dominga Ruiz** ([domimoly](https://github.com/domimoly)) | Inicio, servicios, vistas de tutor, recepción y administración, y conexión con el backend |
+| **Maximiliano Astudillo** | Tienda, carrito y página Nosotros |
+| **José Barrientos** | Primera versión de la vista de administración |
+
+- **Asignatura:** Desarrollo FullStack II (DSY1104), Duoc UC, 2026
 - **Recursos visuales:** imágenes utilizadas estrictamente con fines académicos.
-
-## Testing Unitario
-
-Andres
-npm.cmd exec vitest run -- src/pages/tienda.spec.jsx src/pages/Nosotros.spec.jsx src/pages/Carrito.spec.jsx src/components/TarjetaProducto.spec.jsx src/components/ItemCarrito.spec.jsx
-
-Domi
-npm.cmd exec vitest run -- src/utils/citas.spec.jsx src/utils/horarios.spec.jsx src/components/Tutor/PasoConfirmacion.spec.jsx src/components/Tutor/TarjetaCita.spec.jsx src/components/Tutor/HistorialMascota.spec.jsx src/components/Recepcionista/TablaCitas.spec.jsx src/pages/Recepcionista/AgendaCitas.spec.jsx src/components/Recepcionista/ReagendarCita.spec.jsx src/components/Recepcionista/FormularioRegistroClinico.spec.jsx 
-
-## Mapa de la clínica
-
-`components/MapaClinica.jsx` muestra un mapa interactivo (Leaflet + OpenStreetMap) en Contacto, con la dirección, el botón **Usar mi ubicación** (geolocalización del navegador) y **Cómo llegar** (indicaciones desde la ubicación del usuario). La dirección y las coordenadas se editan en `utils/clinica.js`.
-
-## Renovación de sesión
-
-`hooks/useRenovacionSesion.js` renueva el token con `POST /api/auth/renovar` cuando faltan menos de 5 minutos para que venza; si la renovación falla o el token ya venció, cierra la sesión.
-
-## Tienda y carrito
-
-- El **catálogo** (`/tienda` y `GET /api/productos`) es público, como en toda tienda online; es la única lectura de la API que se puede hacer sin token (el caso pide autenticación en todo salvo login y registro, y esto se justifica por ser una tienda). **Ver el carrito y pagar** exige sesión (cualquier rol): sin ella `RutaProtegida` lleva al login y, al ingresar, vuelve al carrito. El carrito vive en el navegador y se ajusta solo al catálogo: si un producto se retira o queda con menos stock, se quita o se baja la cantidad.
-- El formulario de pago parte con los datos del perfil (nombre, apellidos, correo y dirección).
-- El pago es una **simulación** en el frontend (`pagoAprobado`, se aprueba el 70 %): un pago rechazado no crea pedido; uno aprobado hace `POST /api/pedidos` con los datos de entrega y solo `código + cantidad` de cada producto. El precio lo pone el servidor y el stock se descuenta en la misma operación; si otro cliente se llevó el último, se muestra el motivo y se actualiza el stock.
-- Variables: `VITE_PRODUCTOS_API_URL` y `VITE_PEDIDOS_API_URL` (en producción, `/api/productos-service` y `/api/pedidos-service`).
-
-## Producción con Docker
-
-- `.env.production` apunta a rutas relativas (`/api/auth-service`, `/api/servicios-service`, `/api/mascotas-service`, `/api/citas-service`, `/api/fichas-service`, `/api/productos-service`, `/api/pedidos-service`).
-- `Dockerfile`: compila con Vite y sirve con Nginx; `nginx/default.conf` reenvía cada ruta `/api/<servicio>-service/` al microservicio y devuelve `index.html` para las rutas de React Router.
-- Se levanta junto al backend con el `docker-compose.yml` del repositorio backend (ver `DESPLIEGUE_AWS.md` allí).
