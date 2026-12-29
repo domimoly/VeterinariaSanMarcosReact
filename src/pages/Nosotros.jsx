@@ -18,7 +18,7 @@ function Nosotros() {
         </div>
         <div className="col-12 col-md-6">
           <img
-            src="/img/gatopulento.png"
+            src="/img/gatopulento.webp"
             alt="Equipo de Veterinaria San Marcos"
             className="img-fluid rounded shadow"
           />
