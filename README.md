@@ -26,6 +26,7 @@ Este repositorio es la **migración a React** del sitio estático original (HTML
 
 ## 📑 Tabla de contenidos
 
+- [Capturas](#-capturas)
 - [Funcionalidades](#-funcionalidades)
 - [Administración](#️-administración)
 - [Agendamiento de citas](#-agendamiento-de-citas)
@@ -37,6 +38,24 @@ Este repositorio es la **migración a React** del sitio estático original (HTML
 - [Pruebas](#-pruebas)
 - [Producción con Docker](#-producción-con-docker)
 - [Autoría](#-autoría)
+
+---
+
+## 📸 Capturas
+
+| Inicio | Tienda |
+|---|---|
+| ![Portada con el logo de la clínica](capturas/inicio.webp) | ![Catálogo de productos con precio y stock](capturas/tienda.webp) |
+
+| Agendar cita (tutor) | Mi perfil (tutor) |
+|---|---|
+| ![Paso 2 del agendamiento: semana, día y hora](capturas/agendar-cita.webp) | ![Mascotas y próximas citas del tutor](capturas/mi-perfil.webp) |
+
+| Agenda de citas (recepción) | Reportes (administrador) |
+|---|---|
+| ![Citas para confirmar o reagendar](capturas/recepcion.webp) | ![Citas, pacientes y servicios más solicitados](capturas/reportes.webp) |
+
+Las personas, mascotas y citas de las capturas son datos de ejemplo.
 
 ---
 
@@ -176,6 +195,8 @@ Las citas viven en la base de datos de **`ms-citas`** (puerto 8085, `veterinaria
 
 ```
 VeterinariaSanMarcosReact/
+│
+├── capturas/                 → Imágenes de este README
 │
 ├── public/
 │   └── img/                  → Imágenes del sitio

@@ -26,7 +26,7 @@ function Inicio() {
         </div>
         <div className="col-12 col-md-6">
           <img
-            src="/img/logo-veterinaria.png"
+            src="/img/logo-veterinaria.webp"
             alt="Veterinario atendiendo a una mascota en su hogar"
             className="img-fluid rounded shadow"
           />
@@ -63,7 +63,7 @@ function Inicio() {
         <div className="row g-4 align-items-stretch mt-3">
           <div className="col-12 col-md-6">
             <img
-              src="/img/index-imagen-resenas.png"
+              src="/img/index-imagen-resenas.webp"
               alt="Equipo veterinario atendiendo con calidez a una mascota"
               className="img-fluid rounded shadow h-100 object-fit-cover"
             />
@@ -114,7 +114,7 @@ function Inicio() {
           </div>
         </div>
         <div className="col-12 col-md-6">
-          <img src="/img/index-imagen-agenda.png" alt="" className="img-fluid rounded shadow" />
+          <img src="/img/index-imagen-agenda.webp" alt="" className="img-fluid rounded shadow" />
         </div>
       </section>
 

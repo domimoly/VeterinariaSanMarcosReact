@@ -23,7 +23,7 @@ function Servicios() {
         </div>
         <div className="col-12 col-md-6">
           <img
-            src="/img/servicios-header.png"
+            src="/img/servicios-header.webp"
             alt="Veterinario atendiendo a una mascota"
             className="img-fluid rounded shadow"
           />
